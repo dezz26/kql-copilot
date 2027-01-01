@@ -1,0 +1,33 @@
+{
+  "database": "SampleWorkspace",
+  "tables": {
+    "AppRequests": {
+      "description": "One row for each request handled by a web app",
+      "timeColumn": "TimeGenerated",
+      "columns": {
+        "TimeGenerated": "datetime",
+        "Name": { "type": "string", "description": "Operation name, such as GET /orders" },
+        "ResultCode": { "type": "string", "description": "HTTP status code, stored as text" },
+        "Success": "bool",
+        "DurationMs": "real",
+        "AppRoleName": "string",
+        "OperationId": "string"
+      }
+    },
+    "AppExceptions": {
+      "description": "One row for each exception",
+      "timeColumn": "TimeGenerated",
+      "columns": {
+        "TimeGenerated": "datetime",
+        "ExceptionType": "string",
+        "OuterMessage": "string",
+        "AppRoleName": "string",
+        "OperationId": "string"
+      }
+    },
+    "AppServices": {
+      "description": "Reference list of services and their owners",
+      "columns": { "AppRoleName": "string", "Owner": "string" }
+    }
+  }
+}

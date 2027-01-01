@@ -1,0 +1,4 @@
+AppRequests
+| where TimeGenerated > ago(1d)
+| summarize P95 = percentile(DurationMs, 95), Requests = count() by Name
+| top 10 by P95 desc
