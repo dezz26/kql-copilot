@@ -1,0 +1,12 @@
+{
+  "name": "kql-copilot",
+  "version": "0.1.0",
+  "description": "Turns plain English into KQL and checks it against your schema",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "bin": { "kql-copilot": "src/cli.mjs" },
+  "scripts": { "test": "node --test" },
+  "dependencies": { "@kusto/language-service-next": "12.4.1" }
+}
